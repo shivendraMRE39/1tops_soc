@@ -1,0 +1,33 @@
+# EDA Tool Output & Simulation Files
+*.jou
+*.log
+*.pb
+*.wdb
+*.vcd
+*.fsdb
+*.vpd
+*.trn
+*.dsn
+
+# Vivado Specific
+.Xil/
+xsim.dir/
+*.str
+*.run
+.cache/
+vivado*.str
+vivado*.log
+
+# ModelSim / Questa / VCS
+work/
+transcript
+vsim.wlf
+csrc/
+simv*
+ucli.key
+
+# OS Artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+
