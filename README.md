@@ -1,5 +1,8 @@
 # 1-TOPS RISC-V SoC ASIC Design & Verification Package
 
+<img width="2268" height="1394" alt="diagram_hd" src="https://github.com/user-attachments/assets/3f5e2113-3008-4e54-9d95-59c5655612e4" />
+
+
 ![RISC-V](https://img.shields.io/badge/ISA-RISC--V%20RV32I-blue.svg)
 ![RTL Language](https://img.shields.io/badge/RTL-SystemVerilog%20%7C%20Verilog-green.svg)
 ![Synthesis](https://img.shields.io/badge/Synthesis-Vivado%20PASSED%20(0%20Errors)-brightgreen.svg)
@@ -39,45 +42,6 @@ Targeted for physical design ASIC flows (e.g., TSMC / SCL 180nm) and FPGA protot
   - **APB SPI Master & Boot FSM**: Autonomous bootloader loading firmware from external SPI Flash into Instruction SRAM upon reset.
   - **Timer & CLINT**: Real-time cycle/timer counter and software interrupt generator.
 
----
-
-## SoC System Architecture & Data Flow
-
-```
-+-----------------------------------------------------------------------------------------+
-|                                    RISC-V SoC TOP                                       |
-|                                                                                         |
-|  +--------------------+        +---------------------+        +----------------------+  |
-|  |   RV32I 5-Stage    | <----> |  Memory Interface   | <----> | Instruction / Data   |  |
-|  |   Processor Core   |        |  Address Decoder    |        | Dual-Port SRAMs      |  |
-|  +--------------------+        +---------------------+        +----------------------+  |
-|                                           |                                             |
-|                                           | (AXI4-Lite Master)                          |
-|                                           v                                             |
-|                        +-------------------------------------+                          |
-|                        |       AXI4-Lite Interconnect        |                          |
-|                        +-------------------------------------+                          |
-|                                   |             |          |                            |
-|             (0x1000_0000 Range)   |             |          | (0xF000_0000 Range)        |
-|                                   v             |          v                            |
-|                        +--------------------+   |   +--------------------+              |
-|                        |  AXI2APB Bridge    |   |   |     AXI PLIC       |              |
-|                        +--------------------+   |   +--------------------+              |
-|                                   |             v                                       |
-|                                   |     +--------------------+                          |
-|                             (APB) |     |  Sensor Registers  |                          |
-|                                   |     +--------------------+                          |
-|                                   v                                                     |
-|                        +-------------------------------------+                          |
-|                        |            APB Subsystem            |                          |
-|                        |  +---------+ +---------+ +-------+  |                          |
-|                        |  |  UART   | |  GPIO   | |  SPI  |  |                          |
-|                        |  +---------+ +---------+ +-------+  |                          |
-|                        +-------------------------------------+                          |
-+-----------------------------------------------------------------------------------------+
-```
-
----
 
 ## SoC Memory Map
 
@@ -232,8 +196,3 @@ synth_design -top soc_chip_wrapper -part xc7a100tcsg324-1
 ```
 
 ---
-
-## Author & Contact
-- **Author**: Jonu Yadav
-- **GitHub**: [@jonuyadav902-gif](https://github.com/jonuyadav902-gif)
-- **Target Domain**: VLSI Design, ASIC Physical Design, Computer Architecture, Embedded RISC-V Systems
